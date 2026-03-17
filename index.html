@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Pari ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 34px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+button {
+    padding: 12px 22px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4d6d;
+}
+
+#noBtn {
+    background: #ff4d6d;
+    color: white;
+    position: relative;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style></head><body><!-- Background music --><audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio><div class="container">
+    <h1>Hey Pari ❤️</h1>
+    <p id="typing"></p><button onclick="start()">Tap here (but only if you're still angry 😭)</button>
+
+<div id="content" class="hidden">
+    <p>
+        Okay listen carefully 🥺<br><br>
+
+        I know I messed up… and honestly,<br>
+        even ChatGPT couldn’t generate a bigger mistake than mine 😭<br><br>
+
+        But Pari… you are not just important,<br>
+        you are literally my “good mood button” ❤️<br><br>
+
+        Without you, everything feels like<br>
+        1% battery + no charger 🔋💀<br><br>
+
+        You’re cuter than sleep after a long day 😴❤️<br>
+        and more addictive than scrolling reels 😭<br><br>
+
+        So please forgive me…<br>
+        your loyal, slightly stupid person 🥺
+    </p>
+
+    <h2>Will you forgive me? ❤️</h2>
+
+    <button id="yesBtn" onclick="forgive()">Yes 😍</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😒</button>
+</div>
+
+</div><script>
+// Typing text
+const text = "I really hate seeing you upset… especially when it's because of me 🥺";
+let i = 0;
+
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 35);
+    }
+}
+typeEffect();
+
+// Start interaction
+function start() {
+    document.getElementById("content").classList.remove("hidden");
+    document.getElementById("bgMusic").play();
+}
+
+// Yes button
+function forgive() {
+    document.body.innerHTML = `
+        <div style="padding:50px;">
+            <h1>YAYYYY Pari ❤️🥹</h1>
+            <p>I promise I'll improve... pakka 🥺</p>
+            <p>I love you sooo much ❤️</p>
+            <a href="https://wa.me/?text=I%20forgive%20you%20❤️">
+                <button style="background:white;color:#ff4d6d;">Send me this 😍</button>
+            </a>
+        </div>
+    `;
+}
+
+// No button escape
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 300 - 150;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Floating hearts generator
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 400);
+</script></body>
+</html>
